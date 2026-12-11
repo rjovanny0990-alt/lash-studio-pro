@@ -1,0 +1,42 @@
+
+name: Build LASH STUDIO PRO APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Preparar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Preparar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Descomprimir proyecto
+        run: |
+          unzip LashStudioPro_Android_Kit.zip -d source
+
+      - name: Construir APK
+        run: |
+          cd source/LashStudioPro_Android
+          gradle assembleDebug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: LASH-STUDIO-PRO-APK
+          path: source/LashStudioPro_Android/app/build/outputs/apk/debug/app-debug.apk
