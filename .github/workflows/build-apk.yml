@@ -1,4 +1,3 @@
-
 name: Build LASH STUDIO PRO APK
 
 on:
@@ -27,13 +26,13 @@ jobs:
           gradle-version: '8.9'
 
       - name: Descomprimir proyecto
-        run: |
-          unzip LashStudioPro_Android_Kit.zip -d source
+        run: unzip LashStudioPro_Android_Kit.zip -d source
 
-      - name: Corregir dependencia AndroidX
+      - name: Agregar AndroidX Core
         run: |
           cd source/LashStudioPro_Android
-          python3 -c "from pathlib import Path; p=Path('app/build.gradle'); s=p.read_text(); s=s.replace('dependencies {', \"dependencies {\\n    implementation 'androidx.core:core:1.15.0'\", 1) if 'androidx.core:core' not in s else s; p.write_text(s)"
+          printf '\ndependencies {\n    implementation "androidx.core:core:1.15.0"\n}\n' >> app/build.gradle
+          cat app/build.gradle
 
       - name: Construir APK
         run: |
