@@ -30,6 +30,11 @@ jobs:
         run: |
           unzip LashStudioPro_Android_Kit.zip -d source
 
+      - name: Corregir dependencia AndroidX
+        run: |
+          cd source/LashStudioPro_Android
+          python3 -c "from pathlib import Path; p=Path('app/build.gradle'); s=p.read_text(); s=s.replace('dependencies {', \"dependencies {\\n    implementation 'androidx.core:core:1.15.0'\", 1) if 'androidx.core:core' not in s else s; p.write_text(s)"
+
       - name: Construir APK
         run: |
           cd source/LashStudioPro_Android
